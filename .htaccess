@@ -1,0 +1,43 @@
+# ============================================================
+# E-Commerce .htaccess Configuration
+# ============================================================
+
+RewriteEngine On
+
+# Redirect www to non-www
+RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
+
+# Secure assets
+<FilesMatch "\.(sql|log|env)$">
+    Deny from all
+</FilesMatch>
+
+# Protect sensitive files
+<FilesMatch "(^\.|database\.php|functions\.php|config)">
+    Deny from all
+</FilesMatch>
+
+# PHP error handling
+php_value error_reporting 22527
+php_flag display_errors Off
+
+# SEO Friendly URLs (optional - uncomment to enable)
+# RewriteRule ^product/([0-9]+)/([a-zA-Z0-9-]+)$ product.php?id=$1 [L,QSA]
+# RewriteRule ^category/([0-9]+)/([a-zA-Z0-9-]+)$ shop.php?category=$1 [L,QSA]
+
+# Enable compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Cache control
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
